@@ -1,0 +1,265 @@
+{
+  "n": 300,
+  "gold_counts": {
+    "SUPPORT": 124,
+    "CONTRADICT": 64,
+    "NOT_ENOUGH_INFO": 112
+  },
+  "summary": {
+    "no_retrieval": {
+      "n": 300,
+      "accuracy": 0.44333333333333336,
+      "macro_f1": 0.4280780341338363,
+      "per_class_f1": {
+        "SUPPORT": 0.5220883534136547,
+        "CONTRADICT": 0.36538461538461536,
+        "NOT_ENOUGH_INFO": 0.3967611336032389
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 135,
+        "SUPPORT": 125,
+        "CONTRADICT": 40
+      },
+      "retrieval_rate": 0.0,
+      "mean_total_prompt_tokens": 95.69666666666667,
+      "mean_online_seconds": 0.14396683116443454,
+      "median_online_seconds": 0.13933615968562663,
+      "document_recall_at_3": null,
+      "recall_denominator": 0,
+      "retrieval_count": 0,
+      "mean_passes": 1.0,
+      "evidence_claim_count": 188,
+      "recall3_end_to_end": 0.0,
+      "recall3_given_retrieval": null,
+      "confusion": [
+        [
+          65,
+          8,
+          51
+        ],
+        [
+          10,
+          19,
+          35
+        ],
+        [
+          50,
+          13,
+          49
+        ]
+      ]
+    },
+    "standard_rag": {
+      "n": 300,
+      "accuracy": 0.6966666666666667,
+      "macro_f1": 0.667715718103315,
+      "per_class_f1": {
+        "SUPPORT": 0.7606837606837606,
+        "CONTRADICT": 0.5370370370370371,
+        "NOT_ENOUGH_INFO": 0.7054263565891473
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 146,
+        "CONTRADICT": 44,
+        "SUPPORT": 110
+      },
+      "retrieval_rate": 1.0,
+      "mean_total_prompt_tokens": 1036.32,
+      "mean_online_seconds": 1.2440521426560978,
+      "median_online_seconds": 1.2608772988896817,
+      "document_recall_at_3": 0.8317375886524823,
+      "recall_denominator": 188,
+      "retrieval_count": 300,
+      "mean_passes": 1.0,
+      "evidence_claim_count": 188,
+      "recall3_end_to_end": 0.8317375886524823,
+      "recall3_given_retrieval": 0.8317375886524823,
+      "confusion": [
+        [
+          89,
+          8,
+          27
+        ],
+        [
+          7,
+          29,
+          28
+        ],
+        [
+          14,
+          7,
+          91
+        ]
+      ]
+    },
+    "active_rag": {
+      "n": 300,
+      "accuracy": 0.56,
+      "macro_f1": 0.5460704405815898,
+      "per_class_f1": {
+        "SUPPORT": 0.626984126984127,
+        "CONTRADICT": 0.49056603773584906,
+        "NOT_ENOUGH_INFO": 0.5206611570247934
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 130,
+        "CONTRADICT": 42,
+        "SUPPORT": 128
+      },
+      "retrieval_rate": 0.44333333333333336,
+      "mean_total_prompt_tokens": 558.45,
+      "mean_online_seconds": 0.6991235745092854,
+      "median_online_seconds": 0.15590846864506602,
+      "document_recall_at_3": 0.8418699186991869,
+      "recall_denominator": 82,
+      "retrieval_count": 133,
+      "mean_passes": 1.4433333333333334,
+      "evidence_claim_count": 188,
+      "recall3_end_to_end": 0.3671985815602837,
+      "recall3_given_retrieval": 0.8418699186991869,
+      "confusion": [
+        [
+          79,
+          8,
+          37
+        ],
+        [
+          8,
+          26,
+          30
+        ],
+        [
+          41,
+          8,
+          63
+        ]
+      ]
+    }
+  },
+  "paired_bootstrap": {
+    "active_rag_minus_no_retrieval": {
+      "delta": 0.1179924064477535,
+      "ci95": [
+        0.06257566017375457,
+        0.1721279448481315
+      ]
+    },
+    "active_rag_minus_standard_rag": {
+      "delta": -0.12164527752172516,
+      "ci95": [
+        -0.17549500955421743,
+        -0.0655975085503869
+      ]
+    }
+  },
+  "random_control": {
+    "retrieval_count": 133,
+    "mean": 0.5352467894276083,
+    "central95": [
+      0.49423821928370215,
+      0.5716588710279447
+    ],
+    "fraction_at_least_active": 0.277
+  },
+  "timing": {
+    "no_retrieval": {
+      "n": 90,
+      "repeat_means": [
+        0.1401855848884831,
+        0.1409648040154328,
+        0.14131873225172362
+      ],
+      "mean_seconds": 0.14082304038521318
+    },
+    "standard_rag": {
+      "n": 90,
+      "repeat_means": [
+        1.2510518809780478,
+        1.2546723892912268,
+        1.2576152476016431
+      ],
+      "mean_seconds": 1.2544465059569725
+    },
+    "active_rag": {
+      "n": 90,
+      "repeat_means": [
+        0.4997281370374064,
+        0.5027795620883505,
+        0.5032646185252816
+      ],
+      "mean_seconds": 0.5019241058836795
+    }
+  },
+  "case_counts": {
+    "rescued": 48,
+    "missed_help": 53,
+    "hurt": 13,
+    "averted_harm": 12
+  },
+  "examples": {
+    "hurt": {
+      "claim": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+      "gold": "SUPPORT",
+      "confidence": 0.8502817749977112,
+      "no_retrieval": {
+        "prediction": "SUPPORT"
+      },
+      "standard_rag": {
+        "prediction": "CONTRADICT"
+      },
+      "active_rag": {
+        "prediction": "CONTRADICT"
+      }
+    },
+    "missed_help": {
+      "claim": "A deficiency of vitamin B12 increases blood levels of homocysteine.",
+      "gold": "NOT_ENOUGH_INFO",
+      "confidence": 0.9999996423721313,
+      "no_retrieval": {
+        "prediction": "SUPPORT"
+      },
+      "standard_rag": {
+        "prediction": "NOT_ENOUGH_INFO"
+      },
+      "active_rag": {
+        "prediction": "SUPPORT"
+      }
+    },
+    "rescued": {
+      "claim": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+      "gold": "CONTRADICT",
+      "confidence": 0.9101592898368835,
+      "no_retrieval": {
+        "prediction": "NOT_ENOUGH_INFO"
+      },
+      "standard_rag": {
+        "prediction": "CONTRADICT"
+      },
+      "active_rag": {
+        "prediction": "CONTRADICT"
+      }
+    },
+    "averted_harm": {
+      "claim": "Anthrax spores can be disposed of easily after they are dispersed.",
+      "gold": "CONTRADICT",
+      "confidence": 0.9998475313186646,
+      "no_retrieval": {
+        "prediction": "CONTRADICT"
+      },
+      "standard_rag": {
+        "prediction": "NOT_ENOUGH_INFO"
+      },
+      "active_rag": {
+        "prediction": "CONTRADICT"
+      }
+    }
+  },
+  "active_replay_mismatch_count": 0,
+  "config": {
+    "gpu": "four Tesla V100-SXM2-16GB GPUs",
+    "transformers": "4.44.2"
+  },
+  "timing_config": {
+    "gpu": "four Tesla V100-SXM2-16GB GPUs"
+  }
+}

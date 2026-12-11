@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "no_retrieval": {
+      "n": 300,
+      "accuracy": 0.44333333333333336,
+      "macro_f1": 0.4280780341338363,
+      "per_class_f1": {
+        "SUPPORT": 0.5220883534136547,
+        "CONTRADICT": 0.36538461538461536,
+        "NOT_ENOUGH_INFO": 0.3967611336032389
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 135,
+        "SUPPORT": 125,
+        "CONTRADICT": 40
+      },
+      "retrieval_rate": 0.0,
+      "mean_total_prompt_tokens": 95.69666666666667,
+      "mean_online_seconds": 0.14396683116443454,
+      "median_online_seconds": 0.13933615968562663,
+      "document_recall_at_3": null,
+      "recall_denominator": 0,
+      "retrieval_count": 0,
+      "mean_passes": 1.0,
+      "evidence_claim_count": 188,
+      "recall3_end_to_end": 0.0
+    },
+    "standard_rag": {
+      "n": 300,
+      "accuracy": 0.6966666666666667,
+      "macro_f1": 0.667715718103315,
+      "per_class_f1": {
+        "SUPPORT": 0.7606837606837606,
+        "CONTRADICT": 0.5370370370370371,
+        "NOT_ENOUGH_INFO": 0.7054263565891473
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 146,
+        "CONTRADICT": 44,
+        "SUPPORT": 110
+      },
+      "retrieval_rate": 1.0,
+      "mean_total_prompt_tokens": 1036.32,
+      "mean_online_seconds": 1.2440521426560978,
+      "median_online_seconds": 1.2608772988896817,
+      "document_recall_at_3": 0.8317375886524823,
+      "recall_denominator": 188,
+      "retrieval_count": 300,
+      "mean_passes": 1.0,
+      "evidence_claim_count": 188,
+      "recall3_end_to_end": 0.8317375886524823
+    },
+    "active_rag": {
+      "n": 300,
+      "accuracy": 0.56,
+      "macro_f1": 0.5460704405815898,
+      "per_class_f1": {
+        "SUPPORT": 0.626984126984127,
+        "CONTRADICT": 0.49056603773584906,
+        "NOT_ENOUGH_INFO": 0.5206611570247934
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 130,
+        "CONTRADICT": 42,
+        "SUPPORT": 128
+      },
+      "retrieval_rate": 0.44333333333333336,
+      "mean_total_prompt_tokens": 558.45,
+      "mean_online_seconds": 0.6991235745092854,
+      "median_online_seconds": 0.15590846864506602,
+      "document_recall_at_3": 0.8418699186991869,
+      "recall_denominator": 82,
+      "retrieval_count": 133,
+      "mean_passes": 1.4433333333333334,
+      "evidence_claim_count": 188,
+      "recall3_end_to_end": 0.3671985815602837
+    }
+  },
+  "paired": "222200011102220222202020012111112210200100001121110000012111021111211101221202212020020200222200211102001112100200100000222212111012111020202020000200020010000012220022200222100000000001212002020100011000011111212210121012221221111212002020020201212001010222201212002020202002022100200022211222000000202002222110001000010200122221000000000020200200002022101001222210000012220002212022122111222200200122221000000200122221000002222022221000002022100001020012222122221222210200111110000002222020221021112122120000222201111020000121112122101221000002222100000122200222120200020200202000000202000202021210222212022120000022212020022220122212222000000021200000012221000011121020200202000000022221000002222122221202002020011110212212222022221102210000022220222212222122220122200000002020212211122100111022211222100000000001000020200002212020010100221110000020200111102000000000022201121020221222202222100000202002022101001202000022100000002001010012221111112000011111100000222010001222211212002001200010022121221202000000112221020012020000000020200000000000202000202000001122210000020200022210222112221022211111111221112100202000000121110200120000211100222000000112100000012020000001211112221121200202002111000002020020200000000000000000222202200122220222202222022220020012222122020202000202010111002002000012111000002222100000000000200112221000002122100001000002111020200200012222122221010012111101001122202022100000111112222102221122210020011111210010200112120200002020000000112100212012220022200200120221",
+  "examples": {
+    "hurt": {
+      "claim": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+      "gold": "SUPPORT",
+      "predictions": [
+        "SUPPORT",
+        "CONTRADICT",
+        "CONTRADICT"
+      ],
+      "confidence": 0.8502817749977112
+    },
+    "missed_help": {
+      "claim": "A deficiency of vitamin B12 increases blood levels of homocysteine.",
+      "gold": "NOT_ENOUGH_INFO",
+      "predictions": [
+        "SUPPORT",
+        "NOT_ENOUGH_INFO",
+        "SUPPORT"
+      ],
+      "confidence": 0.9999996423721313
+    },
+    "rescued": {
+      "claim": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+      "gold": "CONTRADICT",
+      "predictions": [
+        "NOT_ENOUGH_INFO",
+        "CONTRADICT",
+        "CONTRADICT"
+      ],
+      "confidence": 0.9101592898368835
+    },
+    "averted_harm": {
+      "claim": "Anthrax spores can be disposed of easily after they are dispersed.",
+      "gold": "CONTRADICT",
+      "predictions": [
+        "CONTRADICT",
+        "NOT_ENOUGH_INFO",
+        "CONTRADICT"
+      ],
+      "confidence": 0.9998475313186646
+    }
+  },
+  "case_counts": {
+    "hurt": 13,
+    "missed_help": 53,
+    "rescued": 48,
+    "averted_harm": 12
+  },
+  "timings": {
+    "no_retrieval": [
+      0.1401855848884831,
+      0.1409648040154328,
+      0.14131873225172362
+    ],
+    "standard_rag": [
+      1.2510518809780478,
+      1.2546723892912268,
+      1.2576152476016431
+    ],
+    "active_rag": [
+      0.4997281370374064,
+      0.5027795620883505,
+      0.5032646185252816
+    ]
+  },
+  "gpu": "Tesla V100-SXM2-16GB",
+  "timing_gpu": "Tesla V100-SXM2-16GB"
+}

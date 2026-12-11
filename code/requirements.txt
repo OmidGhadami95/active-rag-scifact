@@ -1,0 +1,5 @@
+numpy
+transformers==4.44.2
+accelerate
+huggingface_hub
+safetensors

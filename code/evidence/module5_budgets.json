@@ -1,0 +1,173 @@
+{
+  "summary": {
+    "no_retrieval": {
+      "n": 60,
+      "accuracy": 0.55,
+      "macro_f1": 0.5122936683912294,
+      "per_class_f1": {
+        "SUPPORT": 0.5853658536585366,
+        "CONTRADICT": 0.3333333333333333,
+        "NOT_ENOUGH_INFO": 0.6181818181818182
+      },
+      "prediction_counts": {
+        "NOT_ENOUGH_INFO": 35,
+        "SUPPORT": 21,
+        "CONTRADICT": 4
+      },
+      "retrieval_rate": 0,
+      "mean_total_prompt_tokens": 95.33333333333333,
+      "mean_online_seconds": 0.11609597036925455,
+      "median_online_seconds": 0.111808400019072,
+      "document_recall_at_3": null,
+      "recall_denominator": 0
+    },
+    "standard_rag": {
+      "n": 60,
+      "accuracy": 0.7333333333333333,
+      "macro_f1": 0.727807807807808,
+      "per_class_f1": {
+        "SUPPORT": 0.7567567567567568,
+        "CONTRADICT": 0.6666666666666666,
+        "NOT_ENOUGH_INFO": 0.76
+      },
+      "prediction_counts": {
+        "SUPPORT": 17,
+        "NOT_ENOUGH_INFO": 30,
+        "CONTRADICT": 13
+      },
+      "retrieval_rate": 1,
+      "mean_total_prompt_tokens": 1051.3833333333334,
+      "mean_online_seconds": 0.9973199282578814,
+      "median_online_seconds": 1.0309045789763331,
+      "document_recall_at_3": 0.8875,
+      "recall_denominator": 40
+    },
+    "active_rag": {
+      "n": 60,
+      "accuracy": 0.7333333333333333,
+      "macro_f1": 0.727807807807808,
+      "per_class_f1": {
+        "SUPPORT": 0.7567567567567568,
+        "CONTRADICT": 0.6666666666666666,
+        "NOT_ENOUGH_INFO": 0.76
+      },
+      "prediction_counts": {
+        "SUPPORT": 17,
+        "NOT_ENOUGH_INFO": 30,
+        "CONTRADICT": 13
+      },
+      "retrieval_rate": 1,
+      "mean_total_prompt_tokens": 1146.7166666666667,
+      "mean_online_seconds": 1.1128932836116292,
+      "median_online_seconds": 1.1465802954044193,
+      "document_recall_at_3": 0.8875,
+      "recall_denominator": 40
+    }
+  },
+  "selected_threshold": 1.000001,
+  "calibration": [
+    {
+      "threshold": 0,
+      "macro_f1": 0.5025990903183885,
+      "retrieval_count": 0
+    },
+    {
+      "threshold": 0.5,
+      "macro_f1": 0.5025990903183885,
+      "retrieval_count": 0
+    },
+    {
+      "threshold": 0.7,
+      "macro_f1": 0.5304232804232805,
+      "retrieval_count": 3
+    },
+    {
+      "threshold": 0.8,
+      "macro_f1": 0.5304232804232805,
+      "retrieval_count": 4
+    },
+    {
+      "threshold": 0.9,
+      "macro_f1": 0.5615138948472281,
+      "retrieval_count": 9
+    },
+    {
+      "threshold": 0.95,
+      "macro_f1": 0.577305215901707,
+      "retrieval_count": 13
+    },
+    {
+      "threshold": 0.99,
+      "macro_f1": 0.616117216117216,
+      "retrieval_count": 24
+    },
+    {
+      "threshold": 0.995,
+      "macro_f1": 0.6507989907485282,
+      "retrieval_count": 29
+    },
+    {
+      "threshold": 0.999,
+      "macro_f1": 0.6715367965367965,
+      "retrieval_count": 40
+    },
+    {
+      "threshold": 0.9995,
+      "macro_f1": 0.6909545227386307,
+      "retrieval_count": 44
+    },
+    {
+      "threshold": 0.9999,
+      "macro_f1": 0.6909545227386307,
+      "retrieval_count": 48
+    },
+    {
+      "threshold": 1.000001,
+      "macro_f1": 0.7419850680720246,
+      "retrieval_count": 60
+    }
+  ],
+  "provenance": "Read from user's Wahab terminal after completed run module5_online_20261121_161348 on 2026-11-21",
+  "audit_counts": {
+    "retained_wrong": 5,
+    "retained_correct": 3,
+    "retrieved_truncated": 1,
+    "not_retrieved": 1,
+    "no_annotated_evidence": 5
+  },
+  "qualitative_cases": [
+    {
+      "id": 1293,
+      "claim": "There is no increased risk of hypospadias with clomiphene.",
+      "gold": "CONTRADICT",
+      "baseline": "SUPPORT",
+      "rag": "CONTRADICT",
+      "recall": 1
+    },
+    {
+      "id": 30,
+      "claim": "A breast cancer patient's capacity to metabolize tamoxifen influences treatment outcome.",
+      "gold": "SUPPORT",
+      "baseline": "SUPPORT",
+      "rag": "CONTRADICT",
+      "recall": 1
+    },
+    {
+      "id": 506,
+      "claim": "Helminths interfere with immune system control of coinfections by microbial pathogens 16.",
+      "gold": "SUPPORT",
+      "baseline": "SUPPORT",
+      "rag": "NOT_ENOUGH_INFO",
+      "recall": 0
+    },
+    {
+      "id": 1111,
+      "claim": "Sudden death can occur in patients with complex ventricular arrhythmias.",
+      "gold": "NOT_ENOUGH_INFO",
+      "baseline": "SUPPORT",
+      "rag": "NOT_ENOUGH_INFO",
+      "confidence": 1,
+      "recall": null
+    }
+  ]
+}
