@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+# large or regenerated artifacts (not redistributed)
+models/
+data/
+results/
+code/evidence/recomputed.json
+code/evidence/new_*.json
